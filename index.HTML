@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 5 — Class Exercises</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0a0a0f;
+            --paper: #f5f3ee;
+            --accent: #ff4d00;
+            --accent2: #0057ff;
+            --muted: #6b6b7b;
+            --border: #d8d4cc;
+            --code-bg: #1a1a2e;
+            --easy: #d1fae5;
+            --easy-text: #065f46;
+            --medium: #fed7aa;
+            --medium-text: #92400e;
+            --hard: #fecaca;
+            --hard-text: #991b1b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--ink);
+            color: var(--ink);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.04) 40px),
+                        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.04) 40px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.2em;
+            color: white;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .page-header p {
+            color: rgba(255,255,255,0.55);
+            font-size: 1.05em;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .bs-version-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75em;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        /* INTRO CARD */
+        .intro-card {
+            background: white;
+            border-radius: 4px;
+            border-top: 4px solid var(--accent);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .intro-card h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2em;
+            margin-bottom: 14px;
+            color: var(--ink);
+        }
+
+        .intro-card p {
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 12px;
+        }
+
+        /* EXERCISE CARD */
+        .ex-card {
+            background: white;
+            border-radius: 4px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ex-header {
+            display: flex;
+            align-items: center;
+            padding: 20px 28px;
+            border-bottom: 2px solid var(--paper);
+            gap: 16px;
+        }
+
+        .ex-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--paper);
+            background: var(--ink);
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .ex-header-text { flex: 1; }
+
+        .ex-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .ex-subtitle {
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+
+        .difficulty {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7em;
+            padding: 5px 14px;
+            border-radius: 2px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .difficulty.easy { background: var(--easy); color: var(--easy-text); }
+        .difficulty.medium { background: var(--medium); color: var(--medium-text); }
+        .difficulty.hard { background: var(--hard); color: var(--hard-text); }
+
+        .ex-body { padding: 28px; }
+
+        .objective-box {
+            background: #eff6ff;
+            border-left: 3px solid var(--accent2);
+            padding: 15px 18px;
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+
+        .objective-box strong {
+            display: block;
+            color: var(--accent2);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .objective-box p {
+            color: #1e40af;
+            font-size: 0.95em;
+            line-height: 1.65;
+        }
+
+        .task-box {
+            background: var(--paper);
+            border-radius: 4px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .task-box h4 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .task-box p {
+            color: #374151;
+            line-height: 1.7;
+            font-size: 0.95em;
+        }
+
+        code {
+            background: #f1f5f9;
+            color: #dc2626;
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85em;
+        }
+
+        .preview-box {
+            border: 2px dashed var(--border);
+            border-radius: 4px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            background: white;
+        }
+
+        .preview-label {
+            position: absolute;
+            top: -11px;
+            left: 14px;
+            background: #10b981;
+            color: white;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68em;
+            padding: 3px 10px;
+            border-radius: 2px;
+        }
+
+        .hint-details {
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .hint-details summary {
+            padding: 12px 16px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8em;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+            color: #92400e;
+            background: #fef3c7;
+            border-radius: 4px;
+        }
+
+        .hint-details[open] summary {
+            border-radius: 4px 4px 0 0;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .hint-body {
+            padding: 16px;
+            background: #fffbeb;
+        }
+
+        .hint-body p {
+            color: #78350f;
+            line-height: 1.7;
+            font-size: 0.95em;
+        }
+
+        .solution-details summary {
+            color: #065f46;
+            background: #d1fae5;
+        }
+
+        .solution-body {
+            padding: 16px;
+            background: #f0fdf4;
+        }
+
+        .code-snippet {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 4px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.82em;
+            line-height: 1.8;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .solution-body p {
+            color: #166534;
+            line-height: 1.7;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .class-tag {
+            display: inline-block;
+            background: var(--code-bg);
+            color: #7dd3fc;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75em;
+            padding: 2px 8px;
+            border-radius: 2px;
+            margin: 2px;
+        }
+
+        /* Footer card */
+        .footer-card {
+            background: white;
+            border-radius: 4px;
+            border-top: 4px solid #10b981;
+            padding: 30px;
+        }
+
+        .footer-card h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2em;
+            margin-bottom: 14px;
+        }
+
+        .footer-card p {
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <div class="page-header">
+        <div class="bs-version-badge">BOOTSTRAP 5 — PRACTICE EXERCISES</div>
+        <h1>🎓 Bootstrap Classwork</h1>
+        <p>Six hands-on exercises that take you from Bootstrap basics to building real-world components. Each one mirrors a situation you will encounter when building actual websites.</p>
+    </div>
+
+    <!-- INTRO -->
+    <div class="intro-card">
+        <h2>How to Work Through These Exercises</h2>
+        <p>Bootstrap is all about knowing which classes to combine and when. For each exercise, read the goal, look at the starter HTML in the preview, then figure out which Bootstrap classes you would add or change to achieve the desired result. Try each exercise yourself before checking the hints or solution.</p>
+        <p>You do not need to write any CSS — every exercise is solvable purely with Bootstrap utility classes and component classes. This is the whole point of Bootstrap: write less CSS by knowing the right classes.</p>
+        <p><strong>Remember:</strong> Bootstrap classes follow predictable naming patterns. Once you learn <code>.btn-primary</code>, you can guess <code>.alert-primary</code>, <code>.badge bg-primary</code>, <code>.text-primary</code>, and so on. The pattern is your superpower.</p>
+    </div>
+
+    <!-- ======== EXERCISE 1 ======== -->
+    <div class="ex-card">
+        <div class="ex-header">
+            <div class="ex-number">01</div>
+            <div class="ex-header-text">
+                <div class="ex-title">Build a Responsive Grid Layout</div>
+                <div class="ex-subtitle">Grid System — the foundation of every Bootstrap page</div>
+            </div>
+            <div class="difficulty easy">EASY</div>
+        </div>
+        <div class="ex-body">
+
+            <div class="objective-box">
+                <strong>🎯 What You'll Learn</strong>
+                <p>How Bootstrap's 12-column grid system works and how responsive breakpoints let you control layouts at different screen sizes. This is the single most important Bootstrap concept to master because it powers every page layout.</p>
+            </div>
+
+            <div class="task-box">
+                <h4>Your Task</h4>
+                <p>Create a layout with three equal columns on desktop that stack into a single column on mobile. Below that, create a second row with a wide main content area (two-thirds of the screen) and a narrow sidebar (one-third). Both rows must live inside a proper Bootstrap container and row structure.</p>
+            </div>
+
+            <div class="preview-box">
+                <span class="preview-label">STARTER — What you have</span>
+                <div class="container-fluid">
+                    <div class="row g-3">
+                        <div style="background:#dbeafe;border:2px solid #93c5fd;padding:20px;text-align:center;border-radius:4px;">Column A — no col class yet</div>
+                        <div style="background:#dbeafe;border:2px solid #93c5fd;padding:20px;text-align:center;border-radius:4px;">Column B — no col class yet</div>
+                        <div style="background:#dbeafe;border:2px solid #93c5fd;padding:20px;text-align:center;border-radius:4px;">Column C — no col class yet</div>
+                    </div>
+                </div>
+                <p class="text-muted mt-3" style="font-size:0.9em;">These three divs are side by side by accident — you need to give them proper column classes so they behave responsively.</p>
+            </div>
+
+            <div class="task-box">
+                <h4>Target Result</h4>
+                <p>Row 1: Three equal columns → each should be <code>.col-12 .col-md-4</code> (full width on mobile, one-third on tablet+).<br><br>
+                Row 2: Two columns → Main area uses <code>.col-md-8</code> and sidebar uses <code>.col-md-4</code>. They should also be full width on mobile.</p>
+            </div>
+
+            <details class="hint-details">
+                <summary>💡 Hint — The Grid Pattern</summary>
+                <div class="hint-body">
+                    <p>Every Bootstrap layout follows this nesting order: <code>.container</code> → <code>.row</code> → <code>.col-*</code>. The column classes have two parts: the screen size breakpoint (like <code>md</code>) and the number of columns to span (out of 12). With three equal columns, each one should span 4 of the 12 columns at medium screen size: <code>col-md-4</code>. Adding <code>col-12</code> before it means "take up all 12 columns on smaller screens" — which makes it stack vertically on mobile.</p>
+                </div>
+            </details>
+
+            <details class="hint-details solution-details" style="margin-top:10px;">
+                <summary>✅ Solution — Click to reveal</summary>
+                <div class="solution-body">
+                    <p><strong>Row 1 — Three Equal Columns:</strong></p>
+                    <div class="code-snippet">&lt;div class="container"&gt;
+  &lt;div class="row g-3"&gt;
+    &lt;div class="col-12 col-md-4"&gt;Column A&lt;/div&gt;
+    &lt;div class="col-12 col-md-4"&gt;Column B&lt;/div&gt;
+    &lt;div class="col-12 col-md-4"&gt;Column C&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="row g-3 mt-2"&gt;
+    &lt;div class="col-12 col-md-8"&gt;Main Content&lt;/div&gt;
+    &lt;div class="col-12 col-md-4"&gt;Sidebar&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+                    <p><strong>Why it works:</strong> <code>col-12</code> makes each column full-width on small screens (stacking them). <code>col-md-4</code> kicks in at 768px and splits them three across. The 4+4+4 and 8+4 patterns both add up to 12, which is Bootstrap's rule. The <code>g-3</code> class on the row adds consistent gutters between columns.</p>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- ======== EXERCISE 2 ======== -->
+    <div class="ex-card">
+        <div class="ex-header">
+            <div class="ex-number">02</div>
+            <div class="ex-header-text">
+                <div class="ex-title">Style a Button Group with Variants</div>
+                <div class="ex-subtitle">Buttons — the most clicked component in any UI</div>
+            </div>
+            <div class="difficulty easy">EASY</div>
+        </div>
+        <div class="ex-body">
+
+            <div class="objective-box">
+                <strong>🎯 What You'll Learn</strong>
+                <p>How Bootstrap's button system works and how the variant naming pattern (<code>-primary</code>, <code>-success</code>, etc.) is consistent across every Bootstrap component. Master buttons and you have mastered the naming pattern for alerts, badges, cards, and more.</p>
+            </div>
+
+            <div class="task-box">
+                <h4>Your Task</h4>
+                <p>You have four plain unstyled buttons below. Add the correct Bootstrap classes to make them: a large primary solid button, a small success outline button, a danger button that is disabled, and a full-width dark button. Each button should demonstrate a different feature of Bootstrap's button system.</p>
+            </div>
+
+            <div class="preview-box">
+                <span class="preview-label">STARTER — Unstyled buttons</span>
+                <div class="d-flex gap-3 flex-wrap">
+                    <button>Save Changes</button>
+                    <button>Cancel</button>
+                    <button>Delete</button>
+                    <button style="display:block;width:100%;margin-top:10px;">Subscribe to Newsletter</button>
+                </div>
+            </div>
+
+            <div class="task-box">
+                <h4>What Each Button Should Look Like</h4>
+                <p><strong>Save Changes</strong> → Large, solid blue primary button.<br>
+                <strong>Cancel</strong> → Small, outline success (green border, green text, transparent background).<br>
+                <strong>Delete</strong> → Regular solid danger (red) button that appears grayed out / unclickable.<br>
+                <strong>Subscribe</strong> → Full-width solid dark button.</p>
+            </div>
+
+            <details class="hint-details">
+                <summary>💡 Hint — Button Class Formula</summary>
+                <div class="hint-body">
+                    <p>Every Bootstrap button needs exactly two classes working together: <code>.btn</code> (always required, sets base styles) and a variant like <code>.btn-primary</code>. For outline variants, it's <code>.btn-outline-success</code>. For sizing, add <code>.btn-lg</code> or <code>.btn-sm</code>. For disabled, add the HTML <code>disabled</code> attribute or the <code>.disabled</code> class. For full width, add <code>.w-100</code> alongside the button classes.</p>
+                </div>
+            </details>
+
+            <details class="hint-details solution-details" style="margin-top:10px;">
+                <summary>✅ Solution</summary>
+                <div class="solution-body">
+                    <p><strong>The four styled buttons:</strong></p>
+                    <div class="code-snippet">&lt;!-- Large primary solid --&gt;
+&lt;button class="btn btn-primary btn-lg"&gt;Save Changes&lt;/button&gt;
+
+&lt;!-- Small outline success --&gt;
+&lt;button class="btn btn-outline-success btn-sm"&gt;Cancel&lt;/button&gt;
+
+&lt;!-- Disabled danger --&gt;
+&lt;button class="btn btn-danger" disabled&gt;Delete&lt;/button&gt;
+
+&lt;!-- Full-width dark --&gt;
+&lt;button class="btn btn-dark w-100"&gt;Subscribe to Newsletter&lt;/button&gt;</div>
+                    <p><strong>The pattern to remember:</strong> <code>btn</code> + <code>btn-{variant}</code> + optional modifiers (<code>btn-lg</code>, <code>btn-sm</code>, <code>w-100</code>). The <code>disabled</code> HTML attribute grays out the button and prevents clicks natively without any extra CSS from you.</p>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- ======== EXERCISE 3 ======== -->
+    <div class="ex-card">
+        <div class="ex-header">
+            <div class="ex-number">03</div>
+            <div class="ex-header-text">
+                <div class="ex-title">Build a Product Card</div>
+                <div class="ex-subtitle">Cards + Badges + Flexbox — combining components</div>
+            </div>
+            <div class="difficulty medium">MEDIUM</div>
+        </div>
+        <div class="ex-body">
+
+            <div class="objective-box">
+                <strong>🎯 What You'll Learn</strong>
+                <p>How to compose Bootstrap components together — a card with proper sections, a badge overlaid using utility classes, and spacing utilities to get the layout just right. This is the most common pattern in e-commerce and dashboard UIs.</p>
+            </div>
+
+            <div class="task-box">
+                <h4>Your Task</h4>
+                <p>Build a product card that contains: a card image at the top, a "SALE" danger badge in the top-right corner of the image area, a card body with a title and description, a price in bold, and two buttons side by side — a primary "Add to Cart" button and an outline-secondary "Wishlist" button. The card should have a subtle shadow.</p>
+            </div>
+
+            <div class="preview-box" style="min-height:300px;">
+                <span class="preview-label">GOAL — What to build</span>
+                <div class="row justify-content-center">
+                    <div class="col-md-5">
+                        <div class="card shadow-sm" style="max-width:300px;margin:auto;">
+                            <div class="position-relative">
+                                <img src="https://picsum.photos/300/160?random=5" class="card-img-top" alt="Product">
+                                <span class="badge bg-danger position-absolute top-0 end-0 m-2">SALE</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Premium Headphones</h5>
+                                <p class="card-text text-muted">Crystal clear audio with 40hr battery life and active noise cancellation.</p>
+                                <p class="fw-bold fs-5 mb-3">$89.99</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-primary flex-fill">Add to Cart</button>
+                                    <button class="btn btn-outline-secondary flex-fill">Wishlist</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-box">
+                <h4>Key Bootstrap Features to Use</h4>
+                <p>• <code>.card</code>, <code>.card-img-top</code>, <code>.card-body</code>, <code>.card-title</code>, <code>.card-text</code><br>
+                • <code>.badge .bg-danger</code> for the sale label<br>
+                • <code>.position-relative</code> on the image wrapper + <code>.position-absolute .top-0 .end-0 .m-2</code> on the badge<br>
+                • <code>.shadow-sm</code> on the card<br>
+                • <code>.d-flex .gap-2</code> for the button row, <code>.flex-fill</code> to make buttons equal width</p>
+            </div>
+
+            <details class="hint-details">
+                <summary>💡 Hint — Positioning the Badge</summary>
+                <div class="hint-body">
+                    <p>Bootstrap has positioning utilities that mirror CSS position properties. Wrapping the image in a div with <code>.position-relative</code> creates a positioning context (just like <code>position: relative</code> in CSS). Then the badge gets <code>.position-absolute .top-0 .end-0</code> to sit at the top-right corner, and <code>.m-2</code> gives it a small margin from the edges. This is exactly the badge-on-card pattern you see on every e-commerce site.</p>
+                </div>
+            </details>
+
+            <details class="hint-details solution-details" style="margin-top:10px;">
+                <summary>✅ Solution</summary>
+                <div class="solution-body">
+                    <div class="code-snippet">&lt;div class="card shadow-sm"&gt;
+  &lt;div class="position-relative"&gt;
+    &lt;img src="product.jpg" class="card-img-top" alt="Product"&gt;
+    &lt;span class="badge bg-danger position-absolute top-0 end-0 m-2"&gt;
+      SALE
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Premium Headphones&lt;/h5&gt;
+    &lt;p class="card-text text-muted"&gt;Description here...&lt;/p&gt;
+    &lt;p class="fw-bold fs-5 mb-3"&gt;$89.99&lt;/p&gt;
+    &lt;div class="d-flex gap-2"&gt;
+      &lt;button class="btn btn-primary flex-fill"&gt;Add to Cart&lt;/button&gt;
+      &lt;button class="btn btn-outline-secondary flex-fill"&gt;Wishlist&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+                    <p><strong>Why <code>.flex-fill</code>?</strong> It makes each button grow equally to fill the available space, so both buttons are always the same width regardless of their text length. Much cleaner than calculating fixed widths.</p>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- ======== EXERCISE 4 ======== -->
+    <div class="ex-card">
+        <div class="ex-header">
+            <div class="ex-number">04</div>
+            <div class="ex-header-text">
+                <div class="ex-title">Create a Responsive Navbar</div>
+                <div class="ex-subtitle">Navbar — the top of every website</div>
+            </div>
+            <div class="difficulty medium">MEDIUM</div>
+        </div>
+        <div class="ex-body">
+
+            <div class="objective-box">
+                <strong>🎯 What You'll Learn</strong>
+                <p>How Bootstrap's navbar component handles responsive collapse automatically. You will understand the relationship between the toggler button and the collapsible menu, and how data attributes wire them together without any JavaScript from you.</p>
+            </div>
+
+            <div class="task-box">
+                <h4>Your Task</h4>
+                <p>Build a full dark navbar that contains: a brand logo/name on the left, a hamburger toggle button (for mobile), and a collapsible nav with links for Home, About, Services, and Contact. On the right side of the nav, add a "Get Started" primary outline button. The nav should expand on large screens and collapse into a hamburger on smaller screens.</p>
+            </div>
+
+            <div class="preview-box">
+                <span class="preview-label">GOAL — Functional navbar below</span>
+                <nav class="navbar navbar-expand-lg navbar-dark bg-dark rounded">
+                    <div class="container-fluid">
+                        <a class="navbar-brand fw-bold" href="#">🚀 MyApp</a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navEx4">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navEx4">
+                            <ul class="navbar-nav me-auto">
+                                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                            </ul>
+                            <button class="btn btn-outline-light btn-sm">Get Started</button>
+                        </div>
+                    </div>
+                </nav>
+                <p class="text-muted mt-2" style="font-size:0.85em;">⬆️ This is a live working navbar — click "Get Started" or try resizing your browser!</p>
+            </div>
+
+            <div class="task-box">
+                <h4>The Magic: How Collapse Works</h4>
+                <p>The hamburger button and the collapsible div are linked by matching IDs. The button has <code>data-bs-target="#navId"</code> and the collapsible div has <code>id="navId"</code>. Bootstrap's JavaScript reads this and handles the show/hide animation — you write zero JavaScript.</p>
+            </div>
+
+            <details class="hint-details">
+                <summary>💡 Hint — The Collapse Link</summary>
+                <div class="hint-body">
+                    <p>The key relationship: the <code>&lt;button&gt;</code> with <code>data-bs-toggle="collapse"</code> and <code>data-bs-target="#myNav"</code> controls the <code>&lt;div&gt;</code> that has <code>id="myNav"</code> and <code>class="collapse navbar-collapse"</code>. They must have matching IDs. Use <code>.me-auto</code> on the <code>&lt;ul&gt;</code> to push it to the left, leaving the button on the right.</p>
+                </div>
+            </details>
+
+            <details class="hint-details solution-details" style="margin-top:10px;">
+                <summary>✅ Solution</summary>
+                <div class="solution-body">
+                    <div class="code-snippet">&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;
+  &lt;div class="container"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;🚀 MyApp&lt;/a&gt;
+
+    &lt;button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;div class="collapse navbar-collapse" id="mainNav"&gt;
+      &lt;ul class="navbar-nav me-auto"&gt;
+        &lt;li class="nav-item"&gt;
+          &lt;a class="nav-link active" href="#"&gt;Home&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class="nav-item"&gt;
+          &lt;a class="nav-link" href="#"&gt;About&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class="nav-item"&gt;
+          &lt;a class="nav-link" href="#"&gt;Services&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class="nav-item"&gt;
+          &lt;a class="nav-link" href="#"&gt;Contact&lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;button class="btn btn-outline-light btn-sm"&gt;
+        Get Started
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- ======== EXERCISE 5 ======== -->
+    <div class="ex-card">
+        <div class="ex-header">
+            <div class="ex-number">05</div>
+            <div class="ex-header-text">
+                <div class="ex-title">Build a Login Form with Validation</div>
+                <div class="ex-subtitle">Forms + Validation States + Spacing — practical real-world skill</div>
+            </div>
+            <div class="difficulty hard">HARD</div>
+        </div>
+        <div class="ex-body">
+
+            <div class="objective-box">
+                <strong>🎯 What You'll Learn</strong>
+                <p>How Bootstrap's form system works end-to-end: labels, inputs, checkboxes, and validation states. You will also use the grid system and spacing utilities to build a properly centered, well-spaced form that looks professional — all with zero custom CSS.</p>
+            </div>
+
+            <div class="task-box">
+                <h4>Your Task</h4>
+                <p>Build a centered login form inside a card. The form should contain: an email field with a green "valid" state and a success message, a password field with a red "invalid" state and an error message, a "Remember me" checkbox, and a full-width submit button. The entire form card should be centered on the page using the grid system, and should have a shadow and some padding.</p>
+            </div>
+
+            <div class="preview-box">
+                <span class="preview-label">GOAL — The login form</span>
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow p-2">
+                            <div class="card-body">
+                                <h4 class="card-title text-center mb-4 fw-bold">Welcome Back</h4>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email address</label>
+                                    <input type="email" class="form-control is-valid" value="student@school.com">
+                                    <div class="valid-feedback">Looks good!</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Password</label>
+                                    <input type="password" class="form-control is-invalid" value="abc">
+                                    <div class="invalid-feedback">Password must be at least 8 characters.</div>
+                                </div>
+                                <div class="mb-4 form-check">
+                                    <input type="checkbox" class="form-check-input" id="remember">
+                                    <label class="form-check-label" for="remember">Remember me for 30 days</label>
+                                </div>
+                                <button class="btn btn-primary w-100 btn-lg">Sign In</button>
+                                <p class="text-center text-muted mt-3 small">Don't have an account? <a href="#">Sign up free</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-box">
+                <h4>Key Concepts to Practice</h4>
+                <p>• Centering with <code>.row .justify-content-center</code> + <code>.col-md-6</code><br>
+                • <code>.form-label</code>, <code>.form-control</code>, <code>.form-check</code>, <code>.form-check-input</code>, <code>.form-check-label</code><br>
+                • <code>.is-valid</code> / <code>.is-invalid</code> on input + <code>.valid-feedback</code> / <code>.invalid-feedback</code> div<br>
+                • Spacing: <code>.mb-3</code>, <code>.mb-4</code> between form groups<br>
+                • <code>.w-100</code> on the submit button for full width</p>
+            </div>
+
+            <details class="hint-details">
+                <summary>💡 Hint — Validation States</summary>
+                <div class="hint-body">
+                    <p>Bootstrap's validation is visual-only when you add the classes manually. Add <code>.is-valid</code> to an input to turn it green, and add a sibling <code>&lt;div class="valid-feedback"&gt;</code> right after the input — Bootstrap will show it automatically. Same for <code>.is-invalid</code> and <code>&lt;div class="invalid-feedback"&gt;</code>. The feedback div must be a direct sibling of the input, placed right after it in the HTML.</p>
+                </div>
+            </details>
+
+            <details class="hint-details solution-details" style="margin-top:10px;">
+                <summary>✅ Solution</summary>
+                <div class="solution-body">
+                    <div class="code-snippet">&lt;div class="row justify-content-center"&gt;
+  &lt;div class="col-md-6"&gt;
+    &lt;div class="card shadow p-2"&gt;
+      &lt;div class="card-body"&gt;
+        &lt;h4 class="text-center mb-4 fw-bold"&gt;Welcome Back&lt;/h4&gt;
+
+        &lt;div class="mb-3"&gt;
+          &lt;label class="form-label"&gt;Email address&lt;/label&gt;
+          &lt;input type="email" class="form-control is-valid"&gt;
+          &lt;div class="valid-feedback"&gt;Looks good!&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="mb-3"&gt;
+          &lt;label class="form-label"&gt;Password&lt;/label&gt;
+          &lt;input type="password" class="form-control is-invalid"&gt;
+          &lt;div class="invalid-feedback"&gt;
+            Password must be at least 8 characters.
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="mb-4 form-check"&gt;
+          &lt;input type="checkbox" class="form-check-input" id="rem"&gt;
+          &lt;label class="form-check-label" for="rem"&gt;
+            Remember me for 30 days
+          &lt;/label&gt;
+        &lt;/div&gt;
+
+        &lt;button class="btn btn-primary w-100 btn-lg"&gt;Sign In&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- ======== EXERCISE 6 ======== -->
+    <div class="ex-card">
+        <div class="ex-header">
+            <div class="ex-number">06</div>
+            <div class="ex-header-text">
+                <div class="ex-title">Build a Full Landing Page Section</div>
+                <div class="ex-subtitle">Combining everything — grid, typography, cards, buttons, badges</div>
+            </div>
+            <div class="difficulty hard">HARD</div>
+        </div>
+        <div class="ex-body">
+
+            <div class="objective-box">
+                <strong>🎯 What You'll Learn</strong>
+                <p>How to put everything together into a real, professional-looking page section. This exercise simulates what you would actually build on a client project — a pricing section with responsive card columns, badges, buttons, and proper typography hierarchy, all using only Bootstrap classes.</p>
+            </div>
+
+            <div class="task-box">
+                <h4>Your Task</h4>
+                <p>Build a pricing section with a centered heading at the top, then three pricing cards in a responsive row (stack on mobile, side by side on medium+). The middle "Pro" card should stand out with a primary background and a "POPULAR" badge. Each card should list three features, show a price, and have a call-to-action button. Add a muted subtitle line under the main heading.</p>
+            </div>
+
+            <div class="preview-box" style="padding:30px 20px;">
+                <span class="preview-label">GOAL — Pricing section</span>
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold display-6">Simple, Transparent Pricing</h2>
+                    <p class="text-muted lead">No hidden fees. Cancel anytime. Start free today.</p>
+                </div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <h5 class="card-title fw-bold">Starter</h5>
+                                <p class="display-5 fw-bold mt-3">$0<span class="fs-6 text-muted">/mo</span></p>
+                                <ul class="list-unstyled text-muted mt-3 mb-4">
+                                    <li class="mb-2">✓ 5 Projects</li>
+                                    <li class="mb-2">✓ 1 GB Storage</li>
+                                    <li class="mb-2">✓ Community Support</li>
+                                </ul>
+                                <button class="btn btn-outline-primary w-100">Get Started</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 shadow text-bg-primary">
+                            <div class="card-body text-center p-4">
+                                <span class="badge bg-warning text-dark mb-2">POPULAR</span>
+                                <h5 class="card-title fw-bold">Pro</h5>
+                                <p class="display-5 fw-bold mt-3">$29<span class="fs-6 opacity-75">/mo</span></p>
+                                <ul class="list-unstyled mt-3 mb-4 opacity-75">
+                                    <li class="mb-2">✓ Unlimited Projects</li>
+                                    <li class="mb-2">✓ 50 GB Storage</li>
+                                    <li class="mb-2">✓ Priority Support</li>
+                                </ul>
+                                <button class="btn btn-light w-100 fw-bold">Start Free Trial</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <h5 class="card-title fw-bold">Enterprise</h5>
+                                <p class="display-5 fw-bold mt-3">$99<span class="fs-6 text-muted">/mo</span></p>
+                                <ul class="list-unstyled text-muted mt-3 mb-4">
+                                    <li class="mb-2">✓ Unlimited Everything</li>
+                                    <li class="mb-2">✓ 500 GB Storage</li>
+                                    <li class="mb-2">✓ Dedicated Manager</li>
+                                </ul>
+                                <button class="btn btn-outline-primary w-100">Contact Sales</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-box">
+                <h4>Everything You Need to Use</h4>
+                <p>• <strong>Typography:</strong> <code>.display-6 .fw-bold</code> for heading, <code>.text-muted .lead</code> for subtitle, <code>.text-center</code><br>
+                • <strong>Grid:</strong> <code>.row .g-4 .justify-content-center</code> → <code>.col-12 .col-md-4</code> for each card<br>
+                • <strong>Cards:</strong> <code>.card .h-100 .shadow-sm</code> and <code>.card-body .p-4 .text-center</code><br>
+                • <strong>Pro Card:</strong> <code>.text-bg-primary</code> for the colored background<br>
+                • <strong>Badge:</strong> <code>.badge .bg-warning .text-dark</code> for the "POPULAR" pill<br>
+                • <strong>Price styling:</strong> <code>.display-5 .fw-bold</code> with a <code>.fs-6 .text-muted</code> span for "/mo"<br>
+                • <strong>List:</strong> <code>.list-unstyled</code> removes default bullet points<br>
+                • <strong>Spacing:</strong> <code>.mb-5</code> below heading, <code>.mb-4</code> below list, <code>.p-4</code> on card body</p>
+            </div>
+
+            <details class="hint-details">
+                <summary>💡 Hint — Making Cards Equal Height</summary>
+                <div class="hint-body">
+                    <p>In a row of cards, they rarely end up the same height because their content differs. Bootstrap's solution is <code>.h-100</code> on each <code>.card</code> — this makes every card stretch to 100% of the row's height, which is automatically determined by the tallest card. The row handles the height, and <code>.h-100</code> tells each card to fill it completely.</p>
+                </div>
+            </details>
+
+            <details class="hint-details solution-details" style="margin-top:10px;">
+                <summary>✅ Solution — Key Classes Summary</summary>
+                <div class="solution-body">
+                    <div class="code-snippet">&lt;!-- Heading --&gt;
+&lt;div class="text-center mb-5"&gt;
+  &lt;h2 class="fw-bold display-6"&gt;Simple, Transparent Pricing&lt;/h2&gt;
+  &lt;p class="text-muted lead"&gt;No hidden fees. Cancel anytime.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Cards Row --&gt;
+&lt;div class="row g-4 justify-content-center"&gt;
+
+  &lt;!-- Starter Card --&gt;
+  &lt;div class="col-12 col-md-4"&gt;
+    &lt;div class="card h-100 shadow-sm"&gt;
+      &lt;div class="card-body text-center p-4"&gt;
+        &lt;h5 class="fw-bold"&gt;Starter&lt;/h5&gt;
+        &lt;p class="display-5 fw-bold"&gt;$0&lt;span class="fs-6 text-muted"&gt;/mo&lt;/span&gt;&lt;/p&gt;
+        &lt;ul class="list-unstyled text-muted mb-4"&gt;
+          &lt;li&gt;✓ 5 Projects&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button class="btn btn-outline-primary w-100"&gt;Get Started&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Pro Card (highlighted) --&gt;
+  &lt;div class="col-12 col-md-4"&gt;
+    &lt;div class="card h-100 shadow text-bg-primary"&gt;
+      &lt;div class="card-body text-center p-4"&gt;
+        &lt;span class="badge bg-warning text-dark mb-2"&gt;POPULAR&lt;/span&gt;
+        &lt;h5 class="fw-bold"&gt;Pro&lt;/h5&gt;
+        &lt;p class="display-5 fw-bold"&gt;$29&lt;span class="fs-6"&gt;/mo&lt;/span&gt;&lt;/p&gt;
+        &lt;ul class="list-unstyled mb-4"&gt;
+          &lt;li&gt;✓ Unlimited Projects&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button class="btn btn-light w-100"&gt;Start Free Trial&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</div>
+                    <p><strong>The big lesson:</strong> <code>.text-bg-primary</code> on the card automatically sets both the background color AND the text color together, so you do not have to worry about contrast. This is a Bootstrap 5 feature that makes themed cards much simpler to write.</p>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-card">
+        <h2>🎉 You Made It Through All 6 Exercises!</h2>
+        <p>By completing these exercises, you have worked through the core of Bootstrap 5: the grid system, typography, buttons, alerts, cards, navbars, forms, spacing utilities, flexbox utilities, badges, and combining them all into a real page layout.</p>
+        <p><strong>The single most important insight to take away:</strong> Bootstrap is a system of naming conventions. Once you see that <code>-primary</code>, <code>-success</code>, <code>-danger</code>, <code>-warning</code> all work the same way across buttons, alerts, badges, cards, and text colors, you can build anything without memorizing every class individually. Learn the pattern, not the list.</p>
+        <p>Your next step: try building a full multi-section page using only Bootstrap — a navbar, a hero section with a centered heading and two CTA buttons, a three-column feature section with cards, and a footer. No custom CSS allowed. That challenge will cement everything you practiced today.</p>
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
